@@ -1,0 +1,40 @@
+name = "threatpoint-ip-reputation"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# Store your secret API key with:
+#   npx wrangler secret put THREATPOINT_API_KEY
+#
+# Or set it in the Cloudflare Dashboard under:
+#   Workers & Pages -> threatpoint-ip-reputation -> Settings -> Variables and Secrets
+
+[vars]
+ENABLED = "true"
+
+# Risk threshold:
+#   "1" = High Risk Only (Recommended)
+#   "2" = Consider & High Risk
+#   "3" = Low, Consider & High Risk
+RISK_THRESHOLD = "1"
+
+# "1" = Reject, "2" = Allow
+REJECT_TOR = "1"
+REJECT_VPN = "2"
+
+# Comma-separated ISO 3166-1 alpha-2 country codes (e.g. "RU,CN")
+BLACKLIST_COUNTRIES = ""
+WHITELIST_COUNTRIES = ""
+
+# Optional: comma-separated URL substrings to protect (empty = all non-static pages)
+PAGES_TO_CHECK = ""
+
+# Optional: allow specific bots ("1" = Yes, "2" = No)
+ALLOW_BOTS = "2"
+ALLOWED_BOTS_LIST = "googlebot, bingbot, duckduckbot"
+
+# Optional: redirect blocked visitors instead of showing the 403 page
+REDIRECT_URL = ""
+
+# Edge cache TTL per IP in seconds (3600 = 1 hour) and API timeout in ms
+CACHE_TTL_SECONDS = "3600"
+API_TIMEOUT_MS = "2500"
