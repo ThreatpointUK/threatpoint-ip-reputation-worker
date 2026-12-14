@@ -41,3 +41,6 @@ Edge-level IP reputation, Tor/VPN blocking, and geo-access governance powered by
 ## Squarespace Note
 Wait for Squarespace to issue its SSL certificate on your custom domain first, then enable Cloudflare's orange-cloud proxy on your DNS records with Cloudflare SSL/TLS mode set to **Full (Strict)**.
 # threatpoint-ip-reputation-worker
+
+## API Key required
+Email api@threatpoint.co.uk to request an api key. Volumes dictate pricing.
