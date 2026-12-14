@@ -2,6 +2,8 @@
 
 Edge-level IP reputation, Tor/VPN blocking, and geo-access governance powered by ThreatPoint. Works in front of **any** hosting platform (Squarespace, WordPress, Webflow, Shopify, custom origins) via Cloudflare.
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ThreatpointUK/threatpoint-ip-reputation-worker)
+
 ## Features
 - **Zero origin changes:** Runs at Cloudflare's edge before requests reach your server or Squarespace.
 - **Free edge geo-blocking:** Evaluates `BLACKLIST_COUNTRIES` and `WHITELIST_COUNTRIES` using Cloudflare's `request.cf.country` before spending a ThreatPoint API credit.
