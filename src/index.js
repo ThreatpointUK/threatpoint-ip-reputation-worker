@@ -198,7 +198,7 @@ async function getIpReputation(ip, apiKey, env, ctx) {
 
 	const baseUrl = (env.TP_API_ENDPOINT || DEFAULT_API_ENDPOINT).replace(/\/+$/, '') + '/';
 	const requestUrl = `${baseUrl}ip?ipaddress=${encodeURIComponent(ip)}&iptoname=y&ipwhois=y`;
-	const timeoutMs = Math.max(500, Number.parseInt(env.API_TIMEOUT_MS || '2500', 10) || 2500);
+	const timeoutMs = Math.max(500, Number.parseInt(env.API_TIMEOUT_MS || '5000', 10) || 5000);
 
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -214,10 +214,13 @@ async function getIpReputation(ip, apiKey, env, ctx) {
 		});
 
 		if (!resp.ok) {
+			const errText = await resp.text().catch(() => '');
+			console.warn('[TP-IPRep] API non-OK:', resp.status, ip, errText.slice(0, 150));
 			return null;
 		}
 
 		const data = await resp.json();
+		console.log('[TP-IPRep] Evaluated:', ip, 'risk=', data?.risk, 'country=', data?.country_code);
 		if (data && cacheTtl > 0) {
 			const cacheResp = new Response(JSON.stringify(data), {
 				headers: {
@@ -229,7 +232,8 @@ async function getIpReputation(ip, apiKey, env, ctx) {
 		}
 
 		return data;
-	} catch {
+	} catch (err) {
+		console.warn('[TP-IPRep] API fetch failed/timeout:', ip, err?.message || err);
 		return null;
 	} finally {
 		clearTimeout(timer);
@@ -248,7 +252,7 @@ function decideIpAction(data, env) {
 	const riskLower = risk.toLowerCase();
 	const country = String(data.country_code || '').toUpperCase();
 
-	if (isEnabled(env.REJECT_TOR, true) && riskLower.includes('tor')) {
+	if (isEnabled(env.REJECT_TOR, true) && (riskLower.includes('tor') || data.tor === true || data.is_tor === true)) {
 		return { shouldBlock: true, reason: 'TOR Exit Node Access Attempt' };
 	}
 

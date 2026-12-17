@@ -37,4 +37,18 @@ REDIRECT_URL = ""
 
 # Edge cache TTL per IP in seconds (3600 = 1 hour) and API timeout in ms
 CACHE_TTL_SECONDS = "3600"
-API_TIMEOUT_MS = "2500"
+API_TIMEOUT_MS = "5000"
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = true
+persist = true
+
+[observability.traces]
+enabled = false
+head_sampling_rate = 1
+persist = true
+
+[observability.issue_detection]
+enabled = false
